@@ -1,33 +1,25 @@
-import { useMemo, useEffect } from "react";
-import { useLocation } from "react-router";
+import { useEffect } from "react";
 
 export const ScrollToHashElement = () => {
-  let location = useLocation();
-
-  let hashElement = useMemo(() => {
-    let hash = location.hash;
-    const removeHashCharacter = (str: string) => {
-      const result = str.slice(1);
-      return result;
-    };
-
-    if (hash) {
-      let element = document.getElementById(removeHashCharacter(hash));
-      return element;
-    } else {
-      return null;
-    }
-  }, [location]);
-
   useEffect(() => {
-    if (hashElement) {
-      hashElement.scrollIntoView({
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+
+      const id = decodeURIComponent(hash.slice(1));
+      document.getElementById(id)?.scrollIntoView({
         behavior: "smooth",
-        // block: "end",
         inline: "nearest",
       });
-    }
-  }, [hashElement]);
+    };
+
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+
+    return () => {
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, []);
 
   return null;
 };
