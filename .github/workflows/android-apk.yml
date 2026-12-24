@@ -10,52 +10,84 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: forge-android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-apk:
-    name: Build Android APK
+    name: Build and Package FORGE
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
-      - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Accept Android SDK licences
+        run: yes | sdkmanager --licenses || true
 
-      - name: Install Node dependencies
+      - name: Verify project configuration
+        run: |
+          node --version
+          npm --version
+          java -version
+          test -f package.json
+          test -f capacitor.config.json
+          node -e "const p=require('./package.json'); if (!p.scripts?.build) process.exit(1); console.log('Build script:', p.scripts.build)"
+          node -e "const c=require('./capacitor.config.json'); if (!c.appId || !c.webDir) process.exit(1); console.log('App ID:', c.appId, '| Web directory:', c.webDir)"
+
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build web app
+      - name: Build web application
         run: npm run build
 
-      - name: Generate Android project
+      - name: Verify web build output
+        run: |
+          test -f dist/index.html
+          echo "Web build output exists."
+
+      - name: Add Android platform
         run: npx cap add android
 
-      - name: Copy web app into Android project
+      - name: Synchronize Capacitor
         run: npx cap sync android
 
       - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Verify APK
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
           name: FORGE-Android-APK
