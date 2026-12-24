@@ -1,15 +1,32 @@
-# FORGE — recovered source bundle
+# FORGE — Fitness RPG
 
-This repository contains the main FORGE fitness-RPG app source recovered from the user's Floot project, including the main React page, styles, runtime helpers and shared components.
+FORGE is a mobile-first fitness RPG with a black/graphite interface, flame-orange actions, custom workout building, movement guides, set-by-set rep/load tracking, XP ranks, achievements, weekly quests and a cartoon fox companion named Ember.
 
-## Source layout
-- `pages/_index.tsx` — primary app UI and behavior
-- `pages/_index.module.css`, `base.css` — app styling and theme tokens
-- `components/` and `helpers/` — runtime components and helpers used by the page
-- `static/__dev/` — dependency list and project design notes
+## What is included
+- **145 built-in movements** for home, gym and mixed training, searchable by movement, muscle group, equipment and favourites.
+- **Custom routine studio**: choose movements, set count, per-set targets and rest intervals.
+- **Live sessions** with actual reps/time and optional load in kg per set, a rest timer and saved workout history.
+- **Progression**: earned XP, player tiers and emblems, achievements, weekly activity and a daily companion check-in.
+- **Community movement catalog** using the public wger API; images and attribution are shown when supplied. The built-in catalog remains available offline.
+- **Local backups** for routines and progress. In this version, data is stored on this device and is not synced to an account or online leaderboard.
 
-## Important export limitations
-Floot's generated runtime and native packaging configuration are platform-managed and are not exposed as ordinary source files. The app also references original image assets hosted by the Floot project's static CDN; this source bundle records the references but does not contain those image binaries. This is a recovered source archive, not a verified, independently buildable native APK. See `ASSET_MANIFEST.md` for the hosted asset references.
+## Preview / web development
+Node.js 24+ is recommended for this build. Run:
 
-## Run locally (scaffold)
-Install Node.js 20+, then run `npm install` and `npm run dev`. If the Vite scaffold cannot resolve a Floot-specific runtime import, the missing platform dependency must be replaced or configured; the original project remains hosted in Floot.
+```sh
+npm install
+npm run dev
+```
+
+## Download an Android APK from GitHub
+The workflow at `.github/workflows/android-apk.yml` builds the web app, wraps it using Capacitor, runs the Android Gradle build, and attaches an APK artifact.
+
+1. Open the repository's **Actions** tab and choose **Build FORGE Android APK**.
+2. Open the latest successful run, go to **Artifacts**, and download `forge-android-debug-apk`.
+3. Extract the downloaded ZIP and install `app-debug.apk` on your Android device. Android may ask for permission to install apps from the file manager/browser.
+4. For a convenient Release download, push a version tag such as `v0.1.0`; the workflow attaches the APK to that GitHub Release.
+
+This produces a debug-signed APK for personal testing. It does not publish to an app store. The workflow must complete successfully before an APK artifact is available.
+
+## External data and limitations
+The public exercise service is [wger](https://wger.de/). Availability depends on its service and internet access; the app falls back to the built-in catalog if the network is unavailable. Routines, progress, favourites and companion state are stored locally. There is not yet a real multi-user leaderboard or cloud sync, so rank reflects activity logged on that device.
