@@ -1,0 +1,27 @@
+Build FORGE, a premium mobile-first fitness RPG, not a generic dashboard. The app should combine a real workout planner, exercise library, live workout mode, history/analytics, profile, deep customization, quests, XP/levels, tier emblems, rewards and a dedicated achievement gallery. Make a responsive web app that feels excellent on a phone and desktop.
+
+Visual identity: near-black charcoal, warm off-white, electric lime primary action, restrained violet/cyan accents, beautiful typography, deliberate spacing, custom SVG/CSS icons and illustrations, refined cards, charts, texture, and strong visual hierarchy. Avoid emoji icons, overdone neon, generic templates and overcrowded cards. Motion should be purposeful and smooth: navigation transitions, progress animations, set-completion feedback, achievement unlock reveal, tier promotion, modals and toast queues. Respect reduced motion and keep mobile performance good.
+
+Pages/tabs: Home, Train, Exercises, Progress, Achievements, Profile, Settings/Customization. Mobile bottom navigation and responsive desktop navigation.
+
+Home: greeting, level/XP bar, custom tier emblem, today's routine, large Start Workout action, weekly activity, quest card, recent achievement, recent session, schedule/rest day, quick links. Allow dashboard cards to be customized.
+
+Profile/onboarding: display name/avatar, home/gym/both, equipment, training days, session duration, experience, goals, units, preferences. Optional steps skippable. Profile with level/tier, training stats, history, personal records, routines, achievement showcase and settings.
+
+Workout builder: create/edit/rename/duplicate/reorder/save/schedule/delete routines. Home/gym/mixed workouts. Add/remove/reorder exercises; set-by-set reps, weight, duration/distance, rest, warmup, notes, supersets/circuits, substitutions, templates, estimate duration and draft recovery. Historical records must not change when templates are edited.
+
+Exercise library: useful seeded structured catalog spanning chest, back, shoulders, arms, forearms/grip, core, glutes, quads, hamstrings, calves, full body, cardio, mobility and stretching. Include equipment options bodyweight, dumbbells, barbells, bands, kettlebells, cables, machines, benches and pull-up bars. Each item has stable ID, muscle groups, equipment, difficulty, type, instructions, technique cues, mistakes, safety notes, tracking type, substitutions and favorite status. Search, filters, sorting, recent and favorites. Be honest about the catalog size; never claim every exercise exists.
+
+Live workout: current exercise, set/reps/load inputs, progress, rest countdown, session timer, instructions/notes, complete set, pause/resume, skip rest, next/previous, finish confirmation and recovery after refresh/navigation. Session summary with valid logged data and rewards. Prevent duplicate XP/rewards from repeated actions.
+
+Progress: workout calendar/history, weekly/monthly counts, per-exercise performance, personal records, training volume/frequency charts, date filters, export/import JSON where practical and useful empty states. Never fabricate measurements.
+
+RPG: centralized XP/level formulas, data-driven original tiers Rookie, Iron, Steel, Gold, Platinum, Diamond, Mythic, Legend; custom consistent SVG emblems; promotion conditions/history, daily/weekly quests, milestones, cosmetic unlocks, reward inventory and profile showcase. Rewards derive from valid events and must be idempotent. Never shame rest days or encourage overtraining.
+
+Achievement system: dedicated searchable/filterable gallery with categories, rarity, locked/unlocked states, real progress and earned timestamps. Achievements for first workout, consistency, exploring exercises, routine completion and milestones. Unlock only from real events. Special pixel-art/voxel-inspired notification ONLY for achievements: original blocky border and textured panel, custom icon, title/description/XP, slide-in/reveal, subtle glow, queued notifications, optional sound/haptics toggles and reduced-motion support. Evoke nostalgic block-game achievement reveals without copying Minecraft textures, sounds, icons or exact interface.
+
+Customization: light/dark/system, accent, density, dashboard card order/visibility, profile frames, tier emblems, unlockable cosmetic effects, showcase layout, workout UI preferences, sound/haptics, notification settings, rest timer, units and accessibility. Preview changes. Accessibility settings are never locked behind rewards.
+
+Additional: reminder preferences, offline-first, persistent user data, data backup/restore, privacy controls, helpful onboarding, input validation, error/empty/loading states. No fake users, social activity or leaderboards. Do not pretend there is a backend when there isn't one. No exposed secrets. Use safe, age-appropriate fitness copy, beginner options, technique guidance, and no body shaming or extreme training pressure.
+
+Engineering: reusable typed models/components, clean domain logic, stable IDs, persistent storage, migration/error handling, no dead primary buttons, test XP/tier/workout completion/achievement logic where tools support tests. Inspect the rendered app, improve mobile and desktop layouts, check navigation and overflow, and fix actual errors. Deliver working behavior instead of placeholders. If native Android/APK packaging isn't supported in this environment, prioritize a polished responsive installable-style web experience and state the limitation clearly.
