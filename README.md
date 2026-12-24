@@ -30,3 +30,8 @@ This produces a debug-signed APK for personal testing. It does not publish to an
 
 ## External data and limitations
 The public exercise service is [wger](https://wger.de/). Availability depends on its service and internet access; the app falls back to the built-in catalog if the network is unavailable. Routines, progress, favourites and companion state are stored locally. There is not yet a real multi-user leaderboard or cloud sync, so rank reflects activity logged on that device.
+
+
+## GitHub Actions APK workflow template
+
+The full workflow YAML is committed as `ANDROID_APK_WORKFLOW.yml` at the repository root as a permission-safe staging file. GitHub only activates Actions workflows from `.github/workflows/`. The connected GitHub integration currently rejects writes to that protected workflow directory, so this template is **not active yet** and no APK artifact is available from it. Once the GitHub connection grants workflow-file write permission, move/copy the template to `.github/workflows/android-apk.yml`; pushes to `main` will then build the APK artifact.
